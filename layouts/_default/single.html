@@ -2,14 +2,14 @@
 
 {{ partial "navigation.html" . }}
 
-<section class="section">
+<section class="section news-article">
   <div class="container">
     <div class="row">
       <div class="col-lg-8 offset-lg-2 text-center">
         <h1>{{ .Title }}</h1>
         <ul class="list-inline mb-50">
           {{ with .Params.Author }}<li class="list-inline-item">{{ . }}</li>{{ end }}
-          <li class="list-inline-item">{{ dateFormat "Monday, Jan 2, 2006" .Date }}</li>
+          <li class="list-inline-item"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ dateFormat "Monday, Jan 2, 2006" .Date }}</time></li>
         </ul>
         {{ if not .Params.hide_page_image }}
           <div class="single-blog-image{{ if .Params.logo_image }} logo-image{{ end }}">

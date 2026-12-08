@@ -91,3 +91,11 @@ body, h1, h2, h3, h4, h5, h6, .btn { font-family: Arial, sans-serif; }
   .showcase-home #services .title h2, .showcase-home #services .title .color { font-size: 30px; }
   .investor-market .investor-body p:first-child { font-size: 20px; }
 }
+
+/* Visual-review pass: clearer article hierarchy and separate author/date rhythm. */
+.news-article h1 { color: var(--jams-white); font-size: clamp(32px, 3vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; margin: 0 auto 24px; }
+.news-article .list-inline { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 14px; color: var(--jams-muted); font-size: 13px; }
+.news-article .list-inline-item { margin: 0; }
+.news-article .list-inline-item + .list-inline-item::before { content: "·"; margin-right: 14px; }
+.news-article .post-single-content { font-size: 17px; line-height: 1.75; }
+.news-article .single-blog-image img { border-radius: 0; }

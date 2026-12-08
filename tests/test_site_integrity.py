@@ -1,6 +1,8 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+import tomllib
+import json
 import unittest
 
 spec = importlib.util.spec_from_file_location(
@@ -36,6 +38,20 @@ class SiteIntegrityTests(unittest.TestCase):
             (root / "blog/index.html").write_text("")
             self.assertEqual(site.destination(root, root / "index.html", "/blog/#news"),
                              root / "blog/index.html")
+
+
+    def test_preview_build_uses_preview_origin_not_production(self):
+        config = tomllib.loads((Path(__file__).resolve().parents[1] / "netlify.toml").read_text())
+        self.assertNotIn("HUGO_BASEURL", config["build"]["environment"])
+        for context in ("deploy-preview", "branch-deploy"):
+            self.assertIn('--baseURL "$DEPLOY_PRIME_URL/"',
+                          config["context"][context]["command"])
+
+    def test_production_build_does_not_force_unpublished_content(self):
+        package = json.loads((Path(__file__).resolve().parents[1] / "package.json").read_text())
+        for name in ("build", "build:example"):
+            for flag in ("--buildDrafts", "--buildExpired", "--buildFuture"):
+                self.assertNotIn(flag, package["scripts"][name])
 
     def test_external_links_are_not_local_destinations(self):
         self.assertIsNone(site.destination(Path("/site"), Path("/site/index.html"),

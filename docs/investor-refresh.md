@@ -20,6 +20,7 @@ the existing website, not new artwork. The concept blends sober typography and
 institutional research captions, with light proof/explanation bands as its deviation.
 Responsive values: 62px desktop / 46px mobile hero, 40px / 34px section headings,
 18px / 17px body, 24px spacing base, 48–72px desktop grid gaps, 22px mobile inset.
+The visual-review pass also strengthens article heading contrast/weight and separates author/date rhythm without changing article facts.
 No fabricated software UI, stock photography, new logo or fake playable demo is added.
 
 ## Claim traceability
@@ -43,6 +44,8 @@ No address is reproduced. The article dated June 2024 is intentionally unchanged
 
 - Page-specific title, description, canonical, Open Graph and Twitter metadata.
 - Canonical/share URLs use `params.canonical_base_url` independently of preview origins.
+- Netlify preview/branch builds use `DEPLOY_PRIME_URL` for navigation and assets, so
+  reviewers do not accidentally leave the preview when opening an article.
 - Broken byline author links become plain author text; the dead Obi Robotics link
   is removed without changing the biography's wording.
 - Hidden sample posts do not render, even under `--buildDrafts`; empty taxonomies
