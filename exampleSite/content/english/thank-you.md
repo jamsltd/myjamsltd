@@ -3,6 +3,9 @@ title: "Thank you for your enquiry"
 description: "Thank you for contacting MyJAMS."
 url: "/thank-you/"
 type: confirmation
+noindex: true
+sitemap:
+  disable: true
 build:
   list: never
   render: always

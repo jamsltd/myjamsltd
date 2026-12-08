@@ -30,6 +30,7 @@
 			{{"<!-- End Single Service Item -->" | safeHTML }}
 			{{ end }}
 		</div>
+    {{ with .note }}<p class="mechanism-note">{{ . }}</p>{{ end }}
 	</div>
 </section>
 {{"<!-- /service -->" | safeHTML }}

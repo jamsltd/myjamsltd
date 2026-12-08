@@ -1,5 +1,6 @@
 ################################# Default configuration ###################
-baseURL = "https://myjamsltd.netlify.app"
+baseURL = "https://myjamsltd.netlify.app/"
+disableKinds = ["taxonomy", "term"]
 title = "MyJAMS Ltd"
 theme = "meghna-hugo"
 # Default time zone for time stamps; use any valid tz database name: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
@@ -96,7 +97,11 @@ link = "plugins/google-map/map.js"
 [params]
 logo = "images/myjams-logo-white.png"
 # Meta data
-description = "MyJAMS develops interactive virtual musicians for rehearsal, teaching and creative performance. Play or tap to explore music with responsive musical partners."
+description = "MyJAMS is developing interactive rehearsal with recorded musicians that adapt to a live player’s timing. Explore the research and discuss the next stage."
+home_title = "MyJAMS | Responsive virtual musicians in development"
+canonical_base_url = "https://myjamsltd.netlify.app"
+social_image = "images/blog/arme.jpg"
+company_identity = "MyJAMS Ltd, registered in England & Wales, company no. 16456809"
 author = "MyJAMS Ltd"
 # Google Analytics
 google_analytics_id = "" # Your ID
@@ -137,7 +142,7 @@ contentDir = "content/english"
 [Languages.en.params]
 weight = 1
 home = "Home"
-copyright = "MyJAMS Ltd, UK; Designed by [Themefisher](https://themefisher.com) & Developed by [Gethugothemes](https://gethugothemes.com)"
+copyright = "MyJAMS Ltd; Designed by [Themefisher](https://themefisher.com) & Developed by [Gethugothemes](https://gethugothemes.com)"
 
 
 

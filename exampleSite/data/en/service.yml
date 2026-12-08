@@ -1,13 +1,15 @@
+# Simplified research approach, not an integrated commercial specification (C02).
 service:
   enable: true
-  title: How You Interact
+  title: Recorded performance. Responsive playback.
+  note: An asynchronous rehearsal approach using recorded performers, rather than a live remote rehearsal session.
   service_item:
-    - name: Play or tap
+    - name: Capture a performance
+      icon: ti-video-camera
+      content: Recorded musicians provide the audio and video.
+    - name: Detect musical timing
       icon: ti-music-alt
-      content: Interact with virtual musicians through live playing or the tapping interface in our research demonstrations.
-    - name: Hear the response
-      icon: ti-headphone
-      content: Recorded performances become responsive musical partners through timing adaptation.
-    - name: Explore together
+      content: An onset detector and timing algorithm interpret the live player’s timing.
+    - name: Adapt the playback
       icon: ti-control-shuffle
-      content: Explore changes in pace and the possibilities of musical interaction for rehearsal and creative practice.
+      content: The system adjusts recorded performances in response.

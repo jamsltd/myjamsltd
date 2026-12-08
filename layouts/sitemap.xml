@@ -1,0 +1,8 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{ range .Pages }}
+  {{ if and (not .Params.hidden) (not .Params.noindex) (ne .Kind "404") (not .Sitemap.Disable) }}
+  <url><loc>{{ partial "canonical-url.html" . }}</loc>{{ with .Lastmod }}<lastmod>{{ .Format "2006-01-02T15:04:05-07:00" }}</lastmod>{{ end }}</url>
+  {{ end }}
+  {{ end }}
+</urlset>

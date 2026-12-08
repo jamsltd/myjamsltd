@@ -1,0 +1,9 @@
+{{ $data := index site.Data site.Language.Lang }}
+{{ with $data.investor.investor.problem }}
+<section class="section investor-problem" aria-labelledby="problem-title">
+  <div class="container investor-split">
+    <div><p class="investor-label">{{ .label }}</p><h2 id="problem-title">{{ .title }}</h2></div>
+    <div class="investor-body">{{ range .paragraphs }}<p>{{ . }}</p>{{ end }}</div>
+  </div>
+</section>
+{{ end }}

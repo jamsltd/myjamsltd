@@ -5,4 +5,4 @@ command = "yarn project-setup && yarn build"
 [build.environment]
 HUGO_VERSION = "0.147.2"
 GO_VERSION = "1.24.3"
-HUGO_BASEURL = "/"
+# baseURL is configured as an absolute production URL in hugo.toml.

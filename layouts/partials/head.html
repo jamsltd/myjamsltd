@@ -1,10 +1,9 @@
 <head>
 	<meta charset="utf-8">
-	<title>{{ site.Title }}</title>
+	{{ partial "metadata.html" . }}
 
 	{{ "<!-- mobile responsive meta -->" | safeHTML }}
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with site.Params.description }}{{ . }}{{ end }}{{ end }}">
 	{{ with site.Params.author }}
 	<meta name="author" content="{{ . }}">{{ end }}
 	
@@ -24,6 +23,9 @@
 	{{"<!-- Custom stylesheet - for your changes -->" |safeHTML}}
 	{{ $custom := resources.Get "css/custom.css" | minify }}
   <link rel="stylesheet" href="{{ $custom.Permalink }}" media="screen">
+
+	{{ $investor := resources.Get "css/investor.css" | minify }}
+	<link rel="stylesheet" href="{{ $investor.RelPermalink }}" media="screen">
 
 	{{ "<!-- Logo symbol favicons: transparent light blue, without company text -->" | safeHTML }}
 	{{ $favicon := resources.Get "images/myjams-symbol-blue.png" }}

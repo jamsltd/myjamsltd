@@ -1,4 +1,4 @@
-{{ $url := .Permalink | absLangURL | urlquery }}
+{{ $url := partial "canonical-url.html" . | urlquery }}
 {{ $title := .Title | urlquery }}
 <div class="social-share pt-4" aria-labelledby="share-heading">
 	<h4 id="share-heading">{{ i18n "share" }}:</h4>

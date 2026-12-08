@@ -6,6 +6,12 @@ image_webp: images/blog/interactive-installations.jpg
 image: images/blog/interactive-installations.jpg
 description : "How MyJAMS prototypes can support museum, festival, and public engagement experiences."
 hidden: true
+noindex: true
+sitemap:
+  disable: true
+build:
+  list: never
+  render: never
 ---
 
 MyJAMS is developing interactive installation formats that let audiences explore rhythm, timing, and musical coordination through immersive and participatory experiences.
