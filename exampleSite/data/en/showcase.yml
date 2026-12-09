@@ -19,7 +19,7 @@ showcase:
       media:
         image: images/demos/ar-string-players.jpg
         alt: Three recorded string players, two violinists and a cellist, shown in augmented reality inside a university room
-        caption: "ARME prototype screen capture: recorded string players placed in a real room with augmented reality. Research footage, not a finished product."
+        caption: "Prototype augmented quartet: recorded string players seen in a real room with augmented reality."
   research:
     title: Inside the research
     items:
