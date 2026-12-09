@@ -4,7 +4,7 @@ service:
   title: Recorded performance. Responsive playback.
   note: An asynchronous rehearsal approach using recorded performers, rather than a live remote rehearsal session.
   service_item:
-    - name: Capture a performance
+    - name: Capture performances
       illustration: capture
       icon: ti-video-camera
       content: Recorded musicians provide the audio and video.
