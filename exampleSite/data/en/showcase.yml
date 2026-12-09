@@ -12,7 +12,7 @@ showcase:
         poster: videos/demo-performer-poster.jpg
         fit: contain
         alt: A seated cellist recorded against a plain black background
-        caption: "How a virtual partner starts: a musician recorded against black in ARME research. Illustrative cello footage, not the guitar duet itself."
+        caption: "How a virtual partner starts: a musician with background removed."
     - title: iPad quartet interaction
       icon: ti-hand-point-up
       description: A tapping interface lets a visitor explore timing changes with a recorded classical quartet.
