@@ -4,9 +4,9 @@ showcase:
   title: Explore the research behind the rehearsal.
   intro: Two research demonstrations explore how recorded musicians can become interactive partners. They are not a finished commercial product.
   demos:
-    - title: Live guitar duet
+    - title: Live duet
       icon: ti-music-alt
-      description: A live guitarist interacts with a recorded virtual partner, exploring changes in pace.
+      description: "A musician interacts with a recorded virtual partner, making changes in pace, accelerandos and decelerandos."
       media:
         video: videos/demo-performer.mp4
         poster: videos/demo-performer-poster.jpg
