@@ -18,6 +18,7 @@ class Page(HTMLParser):
         self.ids, self.links, self.assets, self.meta = set(), [], [], {}
         self.canonicals, self.title, self._in_title = [], "", False
         self.media_errors = []
+        self.service_blocks, self.step_art = 0, 0
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
@@ -50,6 +51,14 @@ class Page(HTMLParser):
                 self.media_errors.append("non-looping video needs controls")
         if tag == "img" and not (attrs.get("alt") or "").strip() and attrs.get("aria-hidden") != "true" and "alt" not in attrs:
             self.media_errors.append(f"image without alt: {attrs.get('src', '')}")
+        classes = (attrs.get("class") or "").split()
+        if tag == "div" and "service-block" in classes:
+            self.service_blocks += 1
+        if tag == "svg" and "step-art-svg" in classes:
+            if attrs.get("aria-hidden") == "true":
+                self.step_art += 1
+            else:
+                self.media_errors.append("step illustration must be aria-hidden")
         if tag == "img" and attrs.get("srcset"):
             self.assets.extend(value.strip().split()[0] for value in attrs["srcset"].split(","))
 
@@ -60,6 +69,13 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self._in_title:
             self.title += data
+
+
+def step_art_errors(page):
+    """Each "how it works" step needs its own decorative illustration."""
+    if page.service_blocks < 3 or page.step_art != page.service_blocks:
+        return [f"{page.step_art} step illustration(s) for {page.service_blocks} step(s)"]
+    return []
 
 
 def metadata_errors(page):
@@ -142,6 +158,7 @@ def check(root):
                      "Discuss investment"):
             if text not in html:
                 errors.append(f"homepage: missing {text}")
+        errors.extend(f"homepage: {error}" for error in step_art_errors(home))
         if "Met us at the ICC" in html or "21 October 2026" in html:
             errors.append("homepage: expired ICC promotion remains")
         if "£250" in html:

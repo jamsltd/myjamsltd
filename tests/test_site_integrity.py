@@ -73,6 +73,14 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertTrue(site.Page('<img src=/a.webp>').media_errors)
         self.assertEqual(site.Page('<img src=/a.webp alt="">').media_errors, [])
 
+    def test_each_step_needs_a_decorative_illustration(self):
+        step = '<div class=service-block><div class=service-art><svg class=step-art-svg aria-hidden=true></svg></div><h3>Step</h3></div>'
+        self.assertEqual(site.step_art_errors(site.Page(step * 3)), [])
+        missing = step * 2 + '<div class=service-block><h3>Step</h3></div>'
+        self.assertTrue(site.step_art_errors(site.Page(missing)))
+        self.assertIn("step illustration must be aria-hidden",
+                      site.Page('<svg class=step-art-svg></svg>').media_errors)
+
 
 if __name__ == "__main__":
     unittest.main()

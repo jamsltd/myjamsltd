@@ -20,9 +20,13 @@
 			{{"<!-- Single Service Item -->" | safeHTML }}
 			<article class="col-lg-4 col-md-6 col-12 wow fadeInUp" data-wow-duration="500ms">
 				<div class="service-block text-center">
+					{{ with .illustration }}
+					<div class="service-art">{{ partial (printf "step-art/%s.html" .) . }}</div>
+					{{ else }}
 					<div class="service-icon text-center">
 						<i class="{{ .icon }}"></i>
 					</div>
+					{{ end }}
 					<h3>{{ .name | markdownify }}</h3>
 					<p>{{ .content | markdownify }}</p>
 				</div>

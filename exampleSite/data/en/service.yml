@@ -5,11 +5,14 @@ service:
   note: An asynchronous rehearsal approach using recorded performers, rather than a live remote rehearsal session.
   service_item:
     - name: Capture a performance
+      illustration: capture
       icon: ti-video-camera
       content: Recorded musicians provide the audio and video.
     - name: Detect musical timing
+      illustration: timing
       icon: ti-music-alt
       content: An onset detector and timing algorithm interpret the live player’s timing.
     - name: Adapt the playback
+      illustration: adapt
       icon: ti-control-shuffle
       content: The system adjusts recorded performances in response.
