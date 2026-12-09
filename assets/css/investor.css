@@ -99,3 +99,19 @@ body, h1, h2, h3, h4, h5, h6, .btn { font-family: Arial, sans-serif; }
 .news-article .list-inline-item + .list-inline-item::before { content: "·"; margin-right: 14px; }
 .news-article .post-single-content { font-size: 17px; line-height: 1.75; }
 .news-article .single-blog-image img { border-radius: 0; }
+
+/* Research media in the demonstrations section (owner-supplied ARME footage). */
+.showcase-section .demo-media { margin: 0 0 24px; }
+.showcase-section .demo-media-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--jams-navy); }
+.showcase-section .demo-media-contain .demo-media-frame { background: #000; }
+.showcase-section .demo-media img, .showcase-section .demo-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.showcase-section .demo-media-contain img, .showcase-section .demo-media-contain video { object-fit: contain; }
+.showcase-section .demo-media figcaption { color: var(--jams-body); font-size: 12px; line-height: 1.55; margin-top: 10px; }
+.showcase-section .demo-media-toggle { position: absolute; right: 10px; bottom: 10px; background: rgba(16, 34, 53, .82); color: var(--jams-white); border: 1px solid var(--jams-teal); border-radius: 0; font-size: 12px; line-height: 1; padding: 7px 10px; cursor: pointer; }
+.showcase-section .demo-media-toggle:hover { background: var(--jams-navy); }
+.showcase-section .research-media { border-top: 2px solid var(--jams-ink); margin-top: 32px; padding-top: 24px; }
+.showcase-section .research-media h3 { color: var(--jams-ink); font-size: 22px; letter-spacing: -.02em; margin-bottom: 20px; }
+.showcase-section .research-media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.showcase-section .research-media-grid .demo-media { margin: 0; }
+@media (max-width: 991px) { .showcase-section .research-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .showcase-section .research-media-grid { grid-template-columns: 1fr; gap: 20px; } }

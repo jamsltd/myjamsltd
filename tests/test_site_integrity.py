@@ -57,6 +57,22 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIsNone(site.destination(Path("/site"), Path("/site/index.html"),
                                           "https://arme-project.co.uk/"))
 
+    def test_ambient_video_needs_poster_and_muted_loop(self):
+        page = site.Page('<video data-ambient-video autoplay muted loop playsinline poster=/v.jpg aria-label="Cellist"><source src=/v.mp4></video>')
+        self.assertEqual(page.media_errors, [])
+        self.assertIn("/v.jpg", page.assets)
+        page = site.Page('<video data-ambient-video autoplay aria-label="Cellist"><source src=/v.mp4></video>')
+        self.assertIn("video without poster", page.media_errors)
+        self.assertIn("ambient video must be a muted, looping inline autoplay", page.media_errors)
+
+    def test_non_looping_video_needs_controls(self):
+        page = site.Page('<video poster=/v.jpg aria-label="Talk"><source src=/v.mp4></video>')
+        self.assertIn("non-looping video needs controls", page.media_errors)
+
+    def test_image_without_alt_is_rejected_but_decorative_alt_is_allowed(self):
+        self.assertTrue(site.Page('<img src=/a.webp>').media_errors)
+        self.assertEqual(site.Page('<img src=/a.webp alt="">').media_errors, [])
+
 
 if __name__ == "__main__":
     unittest.main()

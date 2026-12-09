@@ -154,3 +154,25 @@ jQuery(function ($) {
 	});
 
 });
+
+// Research media loops: silent, short and muted. Pause button for each; no autoplay
+// when the visitor prefers reduced motion.
+(function () {
+	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var toggles = document.querySelectorAll('[data-ambient-toggle]');
+	Array.prototype.forEach.call(toggles, function (button) {
+		var video = button.parentNode.querySelector('[data-ambient-video]');
+		if (!video) { return; }
+		function sync() {
+			var paused = video.paused;
+			button.textContent = paused ? 'Play' : 'Pause';
+		}
+		if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
+		video.addEventListener('play', sync);
+		video.addEventListener('pause', sync);
+		button.addEventListener('click', function () {
+			if (video.paused) { var p = video.play(); if (p && p.catch) { p.catch(sync); } } else { video.pause(); }
+		});
+		sync();
+	});
+})();

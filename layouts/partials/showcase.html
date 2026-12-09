@@ -6,12 +6,21 @@
     <div class="demo-grid">
       {{ range .demos }}
       <article class="demo-card">
+        {{ with .media }}{{ partial "demo-media.html" . }}{{ end }}
         <div class="demo-card-top"><i class="{{ .icon }}" aria-hidden="true"></i><span class="prototype-status">Research demonstration</span></div>
         <h3>{{ .title }}</h3><p>{{ .description }}</p>
         <a href="#contact" class="text-link page-scroll">Discuss this demonstration <span aria-hidden="true">↗</span></a>
       </article>
       {{ end }}
     </div>
+    {{ with .research }}
+    <div class="research-media" aria-labelledby="research-media-title">
+      <h3 id="research-media-title">{{ .title }}</h3>
+      <div class="research-media-grid">
+        {{ range .items }}{{ partial "demo-media.html" . }}{{ end }}
+      </div>
+    </div>
+    {{ end }}
   </div>
 </section>
 {{ end }}

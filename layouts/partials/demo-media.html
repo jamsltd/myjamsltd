@@ -1,0 +1,21 @@
+{{/* One research media item: an image (resized to WebP) or a short silent loop. */}}
+{{ $fit := .fit | default "cover" }}
+<figure class="demo-media demo-media-{{ $fit }}">
+  <div class="demo-media-frame">
+    {{ with .video }}
+    <video class="demo-media-video" data-ambient-video muted loop playsinline autoplay preload="metadata"
+      poster="{{ $.poster | relURL }}" aria-label="{{ $.alt }}">
+      <source src="{{ . | relURL }}" type="video/mp4">
+    </video>
+    <button class="demo-media-toggle" type="button" data-ambient-toggle>Pause</button>
+    {{ else }}
+    {{ $image := resources.Get .image }}
+    {{ $large := $image.Resize "960x webp q80" }}
+    {{ $small := $image.Resize "520x webp q80" }}
+    <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 520w, {{ $large.RelPermalink }} 960w"
+      sizes="(max-width: 620px) 100vw, (max-width: 991px) 50vw, 540px" width="{{ $large.Width }}" height="{{ $large.Height }}"
+      alt="{{ .alt }}" loading="lazy" decoding="async">
+    {{ end }}
+  </div>
+  <figcaption>{{ .caption }}</figcaption>
+</figure>

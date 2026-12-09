@@ -62,7 +62,7 @@ No address is reproduced. The article dated June 2024 is intentionally unchanged
 - Confirm current team biographies/roles, image selection and rights; no new biographies added.
 - Confirm any public roadmap dates/status; no roadmap added.
 - Decide whether to publish the £250k ask; it stays private.
-- Supply a rights-cleared, captioned research demo video; no new video added.
+- Demonstrations section now carries owner-supplied ARME research media (two short silent loops, three photos; captions say research footage). Confirm performer consent/rights for each item; guitar-duet and quartet-tap footage itself was not supplied.
 - Confirm imagery/performance/IP rights, funder acknowledgement conditions and final statutory trading disclosures.
 - Any custom domain/mailbox requires a separate owner decision; no domain or email change here.
 

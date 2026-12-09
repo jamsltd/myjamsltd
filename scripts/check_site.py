@@ -17,6 +17,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.assets, self.meta = set(), [], [], {}
         self.canonicals, self.title, self._in_title = [], "", False
+        self.media_errors = []
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
@@ -35,6 +36,20 @@ class Page(HTMLParser):
             self.assets.append(attrs["href"])
         if tag in ("img", "script", "source") and attrs.get("src"):
             self.assets.append(attrs["src"])
+        if tag == "video":
+            if attrs.get("poster"):
+                self.assets.append(attrs["poster"])
+            else:
+                self.media_errors.append("video without poster")
+            if not attrs.get("aria-label"):
+                self.media_errors.append("video without aria-label")
+            if "data-ambient-video" in attrs and not all(
+                    key in attrs for key in ("muted", "loop", "playsinline", "autoplay")):
+                self.media_errors.append("ambient video must be a muted, looping inline autoplay")
+            if "autoplay" not in attrs and "controls" not in attrs:
+                self.media_errors.append("non-looping video needs controls")
+        if tag == "img" and not (attrs.get("alt") or "").strip() and attrs.get("aria-hidden") != "true" and "alt" not in attrs:
+            self.media_errors.append(f"image without alt: {attrs.get('src', '')}")
         if tag == "img" and attrs.get("srcset"):
             self.assets.extend(value.strip().split()[0] for value in attrs["srcset"].split(","))
 
@@ -103,6 +118,7 @@ def check(root):
     for path, page in pages.items():
         label = str(path.relative_to(root))
         errors.extend(f"{label}: {error}" for error in metadata_errors(page))
+        errors.extend(f"{label}: {error}" for error in page.media_errors)
         if page.title in titles:
             errors.append(f"{label}: duplicate title also on {titles[page.title]}")
         titles[page.title] = label
