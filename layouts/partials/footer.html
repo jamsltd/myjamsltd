@@ -20,6 +20,8 @@
 						{{ partial "image.html" (dict "Src" site.Params.logo "Alt" site.Title ) }}
 					</a>
 					<br>
+					<p class="company-identity">{{ site.Params.company_identity }}</p>
+					<p><a class="text-link" href="{{ site.Home.RelPermalink }}#contact">Contact</a> · <a class="text-link" href="#funding">Funding acknowledgements</a></p>
 					<p>Copyright &copy; {{ now.Year }} {{ site.Params.copyright | markdownify }}</p>
 				</div>
 			</div>

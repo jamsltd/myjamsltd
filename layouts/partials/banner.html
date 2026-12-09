@@ -5,13 +5,13 @@
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">{{ .eyebrow }}</p>
-      {{ with $data.showcase.showcase.event }}<a class="hero-event text-link page-scroll" href="#portfolio">{{ .venue }} · {{ .date }} <span aria-hidden="true">→</span></a>{{ end }}
       <h1 id="hero-title">{{ .title }}</h1>
       <p class="hero-description">{{ .content }}</p>
       <div class="hero-actions">
         {{ with .button }}<a class="btn btn-main page-scroll" href="{{ .link }}">{{ .label }}</a>{{ end }}
         {{ with .secondary_button }}<a class="text-link page-scroll" href="{{ .link }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
       </div>
+      {{ with .stage_note }}<p class="hero-stage">{{ . }}</p>{{ end }}
     </div>
     <figure class="hero-photo">
       {{ $image := resources.Get .image }}

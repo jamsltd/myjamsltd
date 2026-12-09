@@ -1,22 +1,36 @@
+# Media: owner-supplied ARME research footage (Drive upload, 8 Dec 2026). Captions
+# describe what each file shows; none implies a finished or available product.
 showcase:
-  title: Experience interactive musicians
-  intro: Two research demonstrations explore how recorded musicians can become interactive partners. The integrated Augmented Ensemble rehearsal system is under development.
-  event:
-    name: Frontiers Day · Birmingham Tech Week
-    link: https://birminghamtechweek.com/event/frontiers-day-2026/
-    date: 21 October 2026
-    datetime: "2026-10-21"
-    time: "09:00–16:00"
-    venue: ICC Birmingham
-    address: 8 Centenary Square, Birmingham B1 2EA
+  title: Explore the research behind the rehearsal.
+  intro: Two research demonstrations explore how recorded musicians can become interactive partners. They are not a finished commercial product.
   demos:
-    - title: Live guitar duet
+    - title: Live duet
       icon: ti-music-alt
-      interaction: Listen and explore the interaction
-      description: Hear a guitarist interact with a recorded virtual partner, and explore how changes in pace shape the musical exchange.
-      note: A short, guided demonstration.
-    - title: Interact with a quartet
+      description: "A musician interacts with a recorded virtual partner, making changes in pace, accelerandos and decelerandos."
+      media:
+        video: videos/demo-performer.mp4
+        poster: videos/demo-performer-poster.jpg
+        fit: contain
+        alt: A seated cellist recorded against a plain black background
+        caption: "How a virtual partner starts: a musician with background removed."
+    - title: iPad quartet interaction
       icon: ti-hand-point-up
-      interaction: Try the iPad interface
-      description: Tap on an iPad to interact with a recorded classical quartet. Explore changes in pace through a guided, hands-on demonstration.
-      note: No instrument-playing experience needed.
+      description: A tapping interface lets a visitor explore timing changes with a recorded classical quartet.
+      media:
+        image: images/demos/ar-string-players.jpg
+        alt: Three recorded string players, two violinists and a cellist, shown in augmented reality inside a university room
+        caption: "Prototype augmented quartet: recorded string players seen in a real room with augmented reality."
+  research:
+    title: Inside the research
+    items:
+      - image: images/demos/violinist-mixed-reality-headset.jpg
+        alt: A violinist wearing a mixed-reality headset plays in a university lab
+        caption: A violinist plays wearing a mixed-reality headset during ARME research sessions.
+      - video: videos/demo-volumetric.mp4
+        poster: videos/demo-volumetric-poster.jpg
+        fit: contain
+        alt: A depth-sensor point cloud of seated musicians, coloured yellow and blue, resolving into a 3D capture
+        caption: A depth-sensor (LiDAR) capture of a performance from ARME research.
+      - image: images/demos/tapping-task-setup.jpg
+        alt: A finger taps a pad controller beside a laptop running a timing task
+        caption: "A tapping-task setup from the timing research: the software records when each tap lands."

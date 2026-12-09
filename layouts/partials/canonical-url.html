@@ -1,0 +1,2 @@
+{{- $base := strings.TrimSuffix "/" site.Params.canonical_base_url -}}
+{{- return (printf "%s%s" $base .RelPermalink) -}}

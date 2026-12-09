@@ -5,14 +5,16 @@
   "author": "gethugothemes",
   "scripts": {
     "dev": "hugo server",
-    "build": "hugo --gc --minify --templateMetrics --templateMetricsHints --buildDrafts --buildExpired --buildFuture --forceSyncStatic",
+    "build": "hugo --gc --minify --templateMetrics --templateMetricsHints --forceSyncStatic",
     "test:widget": "node --test tests/tap-tempo-video.test.js",
     "test": "hugo server --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --buildDrafts --buildExpired --buildFuture --watch --forceSyncStatic -e production --minify",
     "dev:example": "cd exampleSite; hugo server --themesDir ../.. --theme myjamsltd",
-    "build:example": "cd exampleSite; hugo --themesDir ../.. --theme myjamsltd --gc --minify --templateMetrics --templateMetricsHints --buildDrafts --buildExpired --buildFuture --forceSyncStatic",
+    "build:example": "cd exampleSite; hugo --themesDir ../.. --theme myjamsltd --gc --minify --templateMetrics --templateMetricsHints --forceSyncStatic",
     "test:example": "cd exampleSite; hugo server --themesDir ../.. --theme myjamsltd --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --buildDrafts --buildExpired --buildFuture --watch --forceSyncStatic -e production --minify",
     "update-modules": "node ./scripts/clearModules.js && hugo mod clean --all && hugo mod get -u ./... && hugo mod tidy",
     "project-setup": "node ./scripts/projectSetup.js",
-    "theme-setup": "node ./scripts/themeSetup.js"
+    "theme-setup": "node ./scripts/themeSetup.js",
+    "test:unit": "node --test tests/*.test.js && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "test:site": "python3 scripts/check_site.py public"
   }
 }

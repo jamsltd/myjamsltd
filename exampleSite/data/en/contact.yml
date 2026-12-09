@@ -1,9 +1,9 @@
 ############################## Contact #############################
 contact:
   enable : true
-  title : Get In Touch
-  subtitle : Continue the conversation
-  content :      Met us at the ICC, or interested in our research prototypes? Tell us about your work and whether you would like a demonstration, a pilot or a collaboration.
+  title : Let’s discuss the next stage of MyJAMS.
+  subtitle : Investor enquiries, research and collaboration
+  content :      Interested in the technology, the development plan or a possible investment conversation? Tell us what you would like to explore.
 
   # Contact details
   contact_list:

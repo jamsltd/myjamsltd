@@ -1,6 +1,9 @@
 ---
 title: "Thank You"
 url: "/thank-you"
+noindex: true
+sitemap:
+  disable: true
 ---
 
 # Thank You

@@ -1,0 +1,35 @@
+{{- $title := printf "%s | MyJAMS" .Title -}}
+{{- if .IsHome }}{{ $title = site.Params.home_title }}{{ end -}}
+{{- if eq .Kind "404" }}{{ $title = "Page not found | MyJAMS" }}{{ end -}}
+{{- $description := site.Params.description -}}
+{{- with .Description }}{{ $description = . }}{{ else -}}
+  {{- if .IsPage }}{{ with .Summary }}{{ $description = . | plainify | htmlUnescape | truncate 160 }}{{ end }}{{ end -}}
+{{- end -}}
+{{- if eq .Kind "404" }}{{ $description = "This page could not be found. Return to MyJAMS to explore the research or get in touch." }}{{ end -}}
+{{- $canonical := partial "canonical-url.html" . -}}
+{{- $imagePath := .Params.image | default site.Params.social_image -}}
+{{- with resources.Get $imagePath -}}
+  {{- $sourceImage := . -}}
+  {{- if eq .MediaType.SubType "svg" }}{{ $sourceImage = resources.Get site.Params.social_image }}{{ end -}}
+  {{- $shareImage := $sourceImage.Fit "1200x630 jpg" -}}
+  {{- $imagePath = $shareImage.RelPermalink -}}
+{{- end -}}
+{{- $image := printf "%s/%s" (strings.TrimSuffix "/" site.Params.canonical_base_url) (strings.TrimPrefix "/" $imagePath) -}}
+{{- $imageAlt := .Params.image_alt | default .Title -}}
+{{- if not .Params.image }}{{ $imageAlt = "ARME research at the University of Birmingham — not a finished commercial product" }}{{ end -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ $canonical }}">
+{{ if or .Params.noindex (eq .Kind "404") }}<meta name="robots" content="noindex,follow">{{ end }}
+<meta property="og:site_name" content="MyJAMS">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ $canonical }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:image:alt" content="{{ $imageAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $image }}">
+<meta name="twitter:image:alt" content="{{ $imageAlt }}">

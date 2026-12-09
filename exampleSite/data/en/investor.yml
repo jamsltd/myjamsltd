@@ -1,0 +1,27 @@
+# Editorial copy and factual boundaries: docs/investor-refresh.md, C02–C07.
+# Keep the buyer hypothesis here so Max can swap positioning without template changes.
+investor:
+  proof:
+    - title: £25,000 R&D award
+      detail: CreaTech Frontiers Live & Immersive Innovation Fund
+      link: /blog/2026-07-31-createch-live-immersive-grant/
+    - title: ARME research foundation
+      detail: University of Birmingham
+      link: https://arme-project.co.uk/
+    - title: In development
+      detail: Augmented Ensemble rehearsal system
+      link: "#services"
+  award_note: Award supports R&D scheduled for October 2026–April 2027. Award value includes VAT.
+  problem:
+    label: The rehearsal problem
+    title: Practising alone leaves out the ensemble.
+    paragraphs:
+      - When other musicians are unavailable, fixed recordings offer a part to play along with — but they do not respond to changes in your timing.
+      - MyJAMS is developing responsive rehearsal with recorded performers, exploring how timing adaptation can make group musical practice more interactive.
+  market:
+    enable: true
+    label: Initial commercial hypothesis
+    title: Starting with music education.
+    paragraphs:
+      - Our proposed starting point is ensemble practice for tutors and learners, with music-education organisations as prospective pilot buyers.
+      - The next commercial question is whether a demo-led evaluation can establish practical value and willingness to pay.

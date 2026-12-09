@@ -1,7 +1,7 @@
 <article class="col-lg-4 col-md-6 col-12 d-flex clearfix wow fadeInUp mb-4" data-wow-duration="500ms">
   <div class="post-block">
     <div class="media-wrapper{{ if .Params.logo_image }} logo-image{{ end }}">
-      {{ partial "image.html" (dict "Src" .Params.Image_webp "Alt" "Image" "Class" "img-fluid lozad") }}
+      {{ partial "image.html" (dict "Src" .Params.Image_webp "Alt" (.Params.image_alt | default .Title) "Class" "img-fluid lozad") }}
     </div>
 
     <div class="content">

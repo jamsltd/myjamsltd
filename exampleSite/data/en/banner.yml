@@ -1,15 +1,17 @@
+# Copy traceability: docs/investor-refresh.md, C01/C02/C05/C12.
 banner:
   enable: true
-  eyebrow: Interactive virtual musicians
-  title: Rehearsal Reimagined
-  content: MyJAMS develops interactive virtual musicians for rehearsal, teaching and creative performance. Practice the violin, guitar, bass or drums with responsive musical partners.
+  eyebrow: Research-led music technology · In development
+  title: Virtual musicians that follow your timing.
+  content: MyJAMS is developing interactive rehearsal tools that adapt recorded musicians to a live player’s timing.
+  stage_note: The integrated Augmented Ensemble rehearsal system is under development.
   image: images/blog/arme.jpg
-  image_alt: A violinist wearing an augmented reality headset beside a screen showing virtual ensemble musicians
-  image_caption: ARME research at the University of Birmingham — the foundation for MyJAMS.
+  image_alt: An ARME research scene with a violinist and recorded ensemble performers on a monitor
+  image_caption: ARME research at the University of Birmingham — the foundation for MyJAMS. Research imagery, not a finished commercial product.
   button:
     enable: true
-    label: Explore the demonstrations
-    link: "#portfolio"
-  secondary_button:
-    label: Discuss a collaboration
+    label: Discuss investment
     link: "#contact"
+  secondary_button:
+    label: Explore the research demos
+    link: "#portfolio"

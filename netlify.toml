@@ -5,4 +5,12 @@ command = "yarn project-setup && yarn build"
 [build.environment]
 HUGO_VERSION = "0.147.2"
 GO_VERSION = "1.24.3"
-HUGO_BASEURL = "/"
+# baseURL is configured as an absolute production URL in hugo.toml.
+
+# Keep review navigation/assets on the preview, while metadata/share URLs remain
+# production-canonical via params.canonical_base_url.
+[context.deploy-preview]
+command = 'yarn project-setup && yarn build --baseURL "$DEPLOY_PRIME_URL/"'
+
+[context.branch-deploy]
+command = 'yarn project-setup && yarn build --baseURL "$DEPLOY_PRIME_URL/"'
